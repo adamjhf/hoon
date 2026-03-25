@@ -1,0 +1,275 @@
+:root {
+  --bg: #08131d;
+  --bg-2: #122130;
+  --panel: rgba(7, 16, 24, 0.62);
+  --panel-line: rgba(175, 216, 255, 0.18);
+  --text: #edf5ff;
+  --muted: rgba(237, 245, 255, 0.66);
+  --accent: #ff6e36;
+  --accent-2: #69d2ff;
+  --danger: #ff5a5a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(circle at top, rgba(105, 210, 255, 0.1), transparent 34%),
+    linear-gradient(180deg, #0f2030 0%, #08131d 44%, #050b11 100%);
+  color: var(--text);
+  font-family: "IBM Plex Mono", monospace;
+  overflow: hidden;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+body::before {
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 100% 22px, 22px 100%;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.7), transparent 75%);
+}
+
+body::after {
+  background: linear-gradient(180deg, transparent 60%, rgba(0, 0, 0, 0.28));
+}
+
+.shell,
+#scene,
+canvas {
+  width: 100vw;
+  height: 100vh;
+}
+
+.shell {
+  position: relative;
+}
+
+#scene canvas {
+  display: block;
+}
+
+.hud,
+.telemetry,
+.legend,
+.overlay {
+  position: absolute;
+  z-index: 2;
+}
+
+.hud {
+  inset: 24px 24px auto 24px;
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.telemetry {
+  inset: auto 24px 24px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 18px;
+}
+
+.legend {
+  top: 24px;
+  right: 24px;
+  transform: translateY(104px);
+  display: grid;
+  gap: 6px;
+  min-width: 190px;
+}
+
+.legend-title,
+.eyebrow,
+.label {
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.panel {
+  padding: 14px 16px;
+  border: 1px solid var(--panel-line);
+  background: linear-gradient(180deg, rgba(14, 26, 38, 0.86), var(--panel));
+  backdrop-filter: blur(18px);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.28);
+}
+
+.brand {
+  min-width: 236px;
+}
+
+.brand strong,
+.metrics strong {
+  display: block;
+  margin-top: 4px;
+  font-family: "Bebas Neue", sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+}
+
+.brand strong {
+  font-size: 34px;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(88px, 1fr));
+  gap: 14px;
+  min-width: min(66vw, 760px);
+}
+
+.metrics strong {
+  font-size: 30px;
+}
+
+.speed-cluster {
+  padding: 12px 0;
+}
+
+.speed-value {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: "Bebas Neue", sans-serif;
+  line-height: 0.85;
+}
+
+.speed-value span {
+  font-size: clamp(96px, 15vw, 176px);
+  letter-spacing: 0.03em;
+}
+
+.speed-value small {
+  font-size: clamp(18px, 2vw, 28px);
+  color: var(--accent-2);
+}
+
+.speed-sub {
+  margin-top: 4px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 12px;
+}
+
+.throttle {
+  display: grid;
+  gap: 10px;
+  width: min(420px, 42vw);
+}
+
+input[type="range"] {
+  width: 100%;
+  appearance: none;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent-2), var(--accent));
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: white;
+  border: 2px solid rgba(0, 0, 0, 0.4);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.overlay {
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(3, 9, 15, 0.58);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.overlay-card {
+  width: min(92vw, 560px);
+  padding: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background:
+    linear-gradient(180deg, rgba(18, 33, 48, 0.96), rgba(7, 14, 22, 0.92)),
+    radial-gradient(circle at top right, rgba(255, 110, 54, 0.18), transparent 36%);
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.4);
+}
+
+.overlay-card h1 {
+  margin: 12px 0 14px;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: clamp(52px, 10vw, 88px);
+  line-height: 0.9;
+  letter-spacing: 0.03em;
+}
+
+.overlay-card p {
+  margin: 0 0 24px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+button {
+  border: 0;
+  padding: 14px 18px;
+  font: inherit;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: white;
+  background: linear-gradient(90deg, var(--accent), #ff8f3f);
+  cursor: pointer;
+}
+
+@media (max-width: 920px) {
+  .hud,
+  .telemetry {
+    left: 16px;
+    right: 16px;
+  }
+
+  .hud,
+  .telemetry {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .metrics {
+    min-width: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .legend {
+    top: auto;
+    right: 16px;
+    bottom: 214px;
+    left: 16px;
+    transform: none;
+    min-width: 0;
+  }
+
+  .throttle {
+    width: 100%;
+  }
+}

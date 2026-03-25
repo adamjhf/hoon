@@ -1,0 +1,11 @@
+{
+  "tasks": {
+    "dev": "deno run --allow-net --allow-read --watch=server.ts server.ts",
+    "start": "deno run --allow-net --allow-read server.ts",
+    "check": "deno check server.ts game.js"
+  },
+  "fmt": {
+    "semiColons": true,
+    "singleQuote": false
+  }
+}

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hoon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <div id="scene"></div>
+
+      <header class="hud">
+        <div class="panel brand">
+          <span class="eyebrow">Hoon</span>
+          <strong id="race-state">single player sprint</strong>
+        </div>
+        <div class="panel metrics">
+          <div>
+            <span class="label">time</span>
+            <strong id="time">00:00.000</strong>
+          </div>
+          <div>
+            <span class="label">best</span>
+            <strong id="best">--:--.---</strong>
+          </div>
+          <div>
+            <span class="label">remaining</span>
+            <strong id="remaining">5.0 km</strong>
+          </div>
+          <div>
+            <span class="label">passes</span>
+            <strong id="passes">0</strong>
+          </div>
+          <div>
+            <span class="label">fps</span>
+            <strong id="fps">0</strong>
+          </div>
+        </div>
+      </header>
+
+      <aside class="legend panel">
+        <span class="legend-title">controls</span>
+        <span>`A` / `D` steer</span>
+        <span>`W` / `S` target speed</span>
+        <span>`Space` hard brake</span>
+        <span>`R` restart</span>
+      </aside>
+
+      <footer class="telemetry">
+        <div class="speed-cluster">
+          <div class="speed-value"><span id="speed">0</span><small>km/h</small></div>
+          <div class="speed-sub">target <span id="target-speed">120</span> km/h</div>
+        </div>
+        <label class="throttle panel" for="speed-control">
+          <span class="label">speed program</span>
+          <input id="speed-control" type="range" min="40" max="240" value="120" />
+        </label>
+      </footer>
+
+      <div class="overlay active" id="overlay">
+        <div class="overlay-card">
+          <span class="eyebrow" id="overlay-kicker">single player prototype</span>
+          <h1 id="overlay-title">Thread the gaps.</h1>
+          <p id="overlay-copy">
+            Five kilometres. Dense slow traffic ahead. Fast oncoming lanes across the centre. Carry speed,
+            clear clean passes, stay on the tarmac.
+          </p>
+          <button id="start-button" type="button">start run</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./game.js"></script>
+  </body>
+</html>
